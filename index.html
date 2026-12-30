@@ -1,11 +1,144 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <title>Для Ванечки ❤️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101a35">
+  <meta name="description" content="Маленький новогодний подарок для Ванечки от Ульяны">
+  <title>Для Ванечки — с Новым годом ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>С Новым годом, Ванечка! ❤️</h1>
-    <p>Твой сюрприз скоро появится здесь!</p>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="На главную"><span class="brand-star">✦</span> маленькое чудо</a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false"><span>♫</span><span id="musicLabel">Музыка: выкл.</span></button>
+  </header>
+
+  <main>
+    <section class="screen hero active" id="home">
+      <div class="hero-art" aria-hidden="true">
+        <div class="moon"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+        <div class="cabin"><div class="roof"></div><div class="cabin-body"><i></i><b></b></div><div class="smoke"></div></div>
+        <div class="tree tree-a">✦</div><div class="tree tree-b">✦</div><div class="tree tree-c">✦</div>
+        <div class="string-lights"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="hero-content">
+        <p class="eyebrow">30 декабря · послание из Тулы</p>
+        <p class="tiny-intro">Для одного особенного человека</p>
+        <h1>Ванечка,<br><em>это тебе.</em></h1>
+        <p class="lead">Я приготовила кое-что маленькое.<br>Ну… относительно маленькое. Сайт же получился. ♡</p>
+        <button class="primary-btn" data-next="cities">Открыть мой подарок <span>→</span></button>
+        <p class="scroll-hint">там внутри кое-что интересное <span>↓</span></p>
+      </div>
+      <div class="hero-sign">сделано с любовью · Ульяна</div>
+    </section>
+
+    <section class="screen section-screen" id="cities">
+      <div class="section-heading">
+        <p class="eyebrow">глава первая</p><h2>Два города.<br><em>Одна история.</em></h2>
+        <p>Между нами сейчас немало километров. Но, кажется, расстояние не очень хорошо понимает, как сильно нам нравится общаться.</p>
+      </div>
+      <div class="city-grid">
+        <article class="city-card tula-card">
+          <div class="city-sky"><span class="city-moon">☾</span><span class="snowflake">✳</span><span class="snowflake second">✧</span><div class="city-roof"></div><div class="city-house"></div><div class="city-pine">♠</div></div>
+          <div class="city-caption"><span class="city-label">Здесь Ульяна</span><h3>Тула</h3><p>Зима, снег и желание отправить тебе обнимашки.</p></div>
+        </article>
+        <div class="between-heart"><span>♡</span><small>далеко, но рядом</small></div>
+        <article class="city-card danang-card">
+          <div class="city-sky"><span class="city-moon">☾</span><span class="star">✦</span><div class="palm palm-one">♣</div><div class="palm palm-two">♣</div><div class="sea"></div><div class="sunset"></div></div>
+          <div class="city-caption"><span class="city-label">Здесь Ванечка</span><h3>Дананг</h3><p>Море, пальмы и человек, которому адресован этот сайт.</p></div>
+        </article>
+      </div>
+      <p class="center-note">В общем, география решила нас немного проверить. Не выйдет. ♡</p>
+      <button class="primary-btn" data-next="story">Продолжить <span>→</span></button>
+    </section>
+
+    <section class="screen section-screen" id="story">
+      <div class="section-heading">
+        <p class="eyebrow">глава вторая</p><h2>Некоторые вещи<br><em>хочется сохранить.</em></h2>
+        <p>Даже если у нашей истории пока нет совместных фотографий, у неё уже есть свои маленькие моменты.</p>
+      </div>
+      <div class="memory-grid">
+        <button class="memory-card" data-message="С того самого момента, когда мы начали общаться, у меня появился ещё один повод улыбаться телефону."><span class="memory-icon">✉</span><strong>Начало</strong><small>Нажми, чтобы открыть</small></button>
+        <button class="memory-card" data-message="Наши переписки — отдельный жанр литературы. Иногда романтика, иногда полный хаос. И мне нравится."><span class="memory-icon">☻</span><strong>Переписки</strong><small>Нажми, чтобы открыть</small></button>
+        <button class="memory-card" data-message="Самое приятное — знать, что где-то далеко есть человек, которому хочется написать просто так."><span class="memory-icon">♡</span><strong>Маленькие моменты</strong><small>Нажми, чтобы открыть</small></button>
+      </div>
+      <div class="inline-message" id="memoryMessage" aria-live="polite">Выбери любую карточку — у каждой есть своё послание.</div>
+      <button class="primary-btn" data-next="quiz">А теперь проверка знаний <span>→</span></button>
+    </section>
+
+    <section class="screen section-screen" id="quiz">
+      <div class="section-heading">
+        <p class="eyebrow">глава третья · мини-экзамен</p><h2>Ванечка,<br><em>ты готов?</em></h2>
+        <p>Проверим, насколько хорошо ты знаешь эту вредную девочку. Подсказка: правильный ответ — тот, после которого она улыбается.</p>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-top"><span id="quizProgress">ВОПРОС 1 ИЗ 5</span><span>✦</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <h3 id="questionText">Кто придумал этот сайт?</h3>
+        <div class="answers" id="answers"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        <button class="text-btn" id="nextQuestion" hidden>Следующий вопрос →</button>
+      </div>
+      <p class="center-note">Спокойно, это экзамен без пересдачи. Почти.</p>
+    </section>
+
+    <section class="screen section-screen" id="gifts">
+      <div class="section-heading">
+        <p class="eyebrow">глава четвёртая</p><h2>Три коробочки.<br><em>Три сюрприза.</em></h2>
+        <p>Выбирай любую. Можно открыть все — я не жадная.</p>
+      </div>
+      <div class="gift-grid">
+        <button class="gift-box" data-gift="smile"><span class="gift-emoji">🎁</span><strong>Для улыбки</strong><small>Открыть</small></button>
+        <button class="gift-box" data-gift="heart"><span class="gift-emoji">💝</span><strong>Для души</strong><small>Открыть</small></button>
+        <button class="gift-box" data-gift="secret"><span class="gift-emoji">✨</span><strong>Секрет</strong><small>Открыть</small></button>
+      </div>
+      <div class="gift-message" id="giftMessage" aria-live="polite">Тут спрятано кое-что хорошее.</div>
+      <button class="primary-btn" data-next="secret">Кажется, там ещё что-то есть <span>→</span></button>
+    </section>
+
+    <section class="screen section-screen secret-screen" id="secret">
+      <div class="secret-orbit"><span>♡</span><i>✦</i><b>✧</b></div>
+      <p class="eyebrow">глава пятая · секретная кнопка</p>
+      <h2>Скучаешь<br><em>по Ульяне?</em></h2>
+      <p class="section-copy">Только честно. Хотя я уже примерно знаю ответ.</p>
+      <button class="secret-btn" id="missButton">Нажми, если скучаешь ♡</button>
+      <div class="secret-reveal" id="secretReveal" hidden>Так и знала! Лови виртуальные обнимашки из Тулы. Не отвертишься. ❤️<span>Обнимаю крепко-крепко.</span></div>
+      <button class="primary-btn" data-next="final">К последнему посланию <span>→</span></button>
+    </section>
+
+    <section class="screen final-screen" id="final">
+      <div class="final-stars">✦　✧　✦　✧　✦</div>
+      <p class="eyebrow">самое главное</p>
+      <h2>С Новым годом,<br><em>мой Ванечка!</em></h2>
+      <div class="letter">
+        <p>В этом году мы снова встречаем Новый год в разных городах. Но я очень надеюсь, что однажды нам больше не придётся поздравлять друг друга через экран.</p>
+        <p>Спасибо, что ты есть у меня. Пусть в новом году у тебя будет побольше поводов улыбаться, поменьше переживаний и побольше всего, о чём ты мечтаешь.</p>
+        <p>А я очень хочу, чтобы однажды мы наконец встретились. И чтобы это было только начало наших общих историй.</p>
+        <p class="signature">Твоя Ульяна <span>♡</span></p>
+      </div>
+      <button class="wish-btn" id="wishButton">Загадать желание ✨</button>
+      <p class="wish-reveal" id="wishReveal" hidden>Моё желание уже загадано. Надеюсь, у нас с тобой оно совпадает. ❤️</p>
+      <button class="restart-btn" id="restartButton">Пройти историю ещё раз ↺</button>
+      <footer>создано в Туле специально для Ванечки · 2026</footer>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div class="modal-spark">✦</div><h3 id="modalTitle">Послание</h3><p id="modalText"></p>
+    </div>
+  </div>
+
+  <audio id="backgroundMusic" loop preload="none"></audio>
+  <script src="script.js"></script>
 </body>
 </html>

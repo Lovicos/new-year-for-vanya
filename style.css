@@ -152,3 +152,70 @@ h1 em, h2 em { color: #e7c889; font-weight: 780 !important; }
 .eyebrow { font-weight: 700 !important; letter-spacing: .025em !important; }
 .lead, .center-copy, .letter p { font-weight: 520 !important; }
 .hero-note, .topline, .route-label, .ticker-track span, footer { font-weight: 700 !important; }
+
+
+/* Дополнительная праздничная глубина и мягкое движение */
+body:after{
+  content:"";position:fixed;inset:-25%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 24%,rgba(219,185,119,.10),transparent 25%),
+    radial-gradient(ellipse at 82% 68%,rgba(143,52,66,.13),transparent 27%),
+    radial-gradient(ellipse at 55% 8%,rgba(235,220,184,.07),transparent 22%);
+  animation:ambientGlow 18s ease-in-out infinite alternate;
+}
+@keyframes ambientGlow{
+  0%{transform:translate3d(-1.5%,0,0) scale(1);opacity:.65}
+  100%{transform:translate3d(1.5%,1%,0) scale(1.07);opacity:1}
+}
+.ambient-sparkles{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ambient-sparkle{
+  position:absolute;bottom:-24px;color:rgba(244,215,159,.8);
+  font-size:var(--sparkle-size);line-height:1;
+  text-shadow:0 0 12px rgba(238,204,135,.55);
+  opacity:0;animation:floatSparkle var(--sparkle-duration) linear infinite;
+  animation-delay:var(--sparkle-delay);
+}
+@keyframes floatSparkle{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.65);opacity:0}
+  12%{opacity:.7}
+  75%{opacity:.55}
+  100%{transform:translate3d(22px,-110vh,0) rotate(180deg) scale(1.15);opacity:0}
+}
+.primary,.wish,.hug-button,.restart,.music{
+  transition:transform .25s ease,box-shadow .25s ease,background-color .25s ease,border-color .25s ease;
+}
+.primary:hover,.wish:hover,.hug-button:hover,.restart:hover,.music:hover{
+  transform:translateY(-3px);
+  box-shadow:0 13px 30px rgba(4,12,8,.28),0 0 22px rgba(216,184,120,.13);
+}
+.primary:active,.wish:active,.hug-button:active,.restart:active,.music:active{
+  transform:translateY(1px) scale(.98);
+}
+.city-card,.message,.quiz-card,.gift{
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease,border-color .35s ease;
+}
+.city-card:hover,.message:hover,.quiz-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 24px 58px rgba(3,12,8,.34),0 0 24px rgba(216,184,120,.09);
+}
+.city-card img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
+.city-card:hover img{transform:scale(1.045);filter:saturate(1.08)}
+.message{animation:cardDrift 7s ease-in-out infinite}
+.message:nth-child(2){animation-delay:-2.3s}
+.message:nth-child(3){animation-delay:-4.6s}
+@keyframes cardDrift{0%,100%{translate:0 0}50%{translate:0 -3px}}
+.gift{transform-origin:50% 70%}
+.gift:hover{transform:translateY(-8px) rotate(-2deg) scale(1.035);box-shadow:0 18px 34px rgba(0,0,0,.28),0 0 25px rgba(216,184,120,.2)}
+.gift:nth-child(2):hover{transform:translateY(-8px) rotate(2deg) scale(1.035)}
+.gift:nth-child(3):hover{transform:translateY(-8px) rotate(-1deg) scale(1.035)}
+.gift.opened{animation:giftPop .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes giftPop{0%{transform:scale(.92) rotate(0)}45%{transform:scale(1.12) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+.hero-star{filter:drop-shadow(0 0 14px rgba(231,195,119,.45))}
+.final-heart{animation:heartPulse 2.2s ease-in-out infinite}
+@keyframes heartPulse{0%,100%{transform:scale(1);filter:drop-shadow(0 0 5px rgba(220,120,125,.3))}50%{transform:scale(1.13);filter:drop-shadow(0 0 17px rgba(220,120,125,.7))}}
+.route-plane{animation:planeFloat 3s ease-in-out infinite}
+@keyframes planeFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -7px;rotate:3deg}}
+.ticker-track{will-change:transform}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}

@@ -62,7 +62,7 @@ let qi=0,selected=-1;
 const qEl=document.getElementById('question'),answersEl=document.getElementById('answers'),countEl=document.getElementById('quizCount'),feedbackEl=document.getElementById('feedback'),nextEl=document.getElementById('quizNext');
 function renderQuestion(){const q=questions[qi];selected=-1;countEl.textContent=`Вопрос ${qi+1} из ${questions.length}`;qEl.textContent=q.q;feedbackEl.textContent='';nextEl.disabled=true;nextEl.textContent=qi===questions.length-1?'Завершить тест →':'Дальше →';answersEl.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=a;b.addEventListener('click',()=>{selected=i;[...answersEl.children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');feedbackEl.textContent=q.feedback[i];feedbackEl.classList.remove('pop-in');void feedbackEl.offsetWidth;feedbackEl.classList.add('pop-in');nextEl.disabled=i!==q.c;});answersEl.append(b);});}
 nextEl.addEventListener('click',()=>{if(qi<questions.length-1){qi++;renderQuestion();}else{qi=0;show('gifts');}});renderQuestion();
-const giftTexts=['Записка №1: официально напоминаю — ты мне нравишься. Даже когда вредничаешь.','Безлимитный абонемент на мои глупые шутки. Отмена подписки не предусмотрена.','Ты слишком милая. Это вообще-то нечестное преимущество. ❤️'];
+const giftTexts=['Записка №1: официально напоминаю — ты мне нравишься. Даже когда вредничаешь.','Безлимитный абонемент на мои глупые шутки. Отмена подписки не предусмотрена.','Ты слишком милый. Это вообще-то нечестное преимущество. ❤️'];
 document.querySelectorAll('[data-gift]').forEach(b=>b.addEventListener('click',()=>{
   const gm=document.getElementById('giftMessage');
   document.querySelectorAll('.gift').forEach(x=>x.classList.remove('opened'));
@@ -78,3 +78,25 @@ document.querySelectorAll('[data-gift]').forEach(b=>b.addEventListener('click',(
 document.getElementById('hug').addEventListener('click',()=>{const hm=document.getElementById('hugMessage');hm.textContent='Если скучаешь — потерпи ещё чуть-чуть. Скоро расстояние закончится. ❤️';hm.classList.remove('pop-in');void hm.offsetWidth;hm.classList.add('pop-in');});
 document.getElementById('wish').addEventListener('click',()=>{const wr=document.getElementById('wishResult');wr.textContent='Пусть оно обязательно сбудется. А я загадаю то, что ты и так, скорее всего, знаешь. 🤭❤️';wr.classList.remove('pop-in');void wr.offsetWidth;wr.classList.add('pop-in');});
 document.getElementById('restart').addEventListener('click',()=>{qi=0;renderQuestion();show('welcome');});
+
+
+// Ненавязчивые праздничные искры: добавляют глубину, не мешая чтению.
+function addAmbientSparkles(){
+  if(document.querySelector('.ambient-sparkles')) return;
+  const layer=document.createElement('div');
+  layer.className='ambient-sparkles';
+  layer.setAttribute('aria-hidden','true');
+  const symbols=['✦','✧','·','✧','✦'];
+  for(let i=0;i<22;i++){
+    const s=document.createElement('span');
+    s.className='ambient-sparkle';
+    s.textContent=symbols[i%symbols.length];
+    s.style.left=(Math.random()*100)+'%';
+    s.style.setProperty('--sparkle-delay',(-Math.random()*14)+'s');
+    s.style.setProperty('--sparkle-duration',(9+Math.random()*10)+'s');
+    s.style.setProperty('--sparkle-size',(7+Math.random()*11)+'px');
+    layer.append(s);
+  }
+  document.body.append(layer);
+}
+window.addEventListener('DOMContentLoaded',addAmbientSparkles);

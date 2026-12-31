@@ -12,16 +12,17 @@
 <body>
   <audio id="song" src="jolka-khochu.mp3" preload="auto" loop></audio>
   <div class="snow" aria-hidden="true"></div>
+  <div class="floating-words" aria-hidden="true"><span class="float-word">скоро увидимся ✦</span><span class="float-word">ещё 27 дней ✧</span><span class="float-word">новый год — новые истории ♡</span></div>
   <button class="music" id="musicToggle" aria-label="Включить музыку"><span class="music-icon">♫</span><span id="musicLabel">Включить песню</span></button>
 
   <main class="site-shell">
     <header class="topline"><span>31.12.2026</span><span class="tiny-heart">✦</span><span>из Тулы — в Дананг</span></header>
-    <div class="ticker" aria-label="Скоро Новый год и наша встреча"><div class="ticker-track"><span>С НОВЫМ ГОДОМ ✦ СКОРО УВИДИМСЯ ✦ 27 ДНЕЙ ДО ВСТРЕЧИ ✦</span><span>С НОВЫМ ГОДОМ ✦ СКОРО УВИДИМСЯ ✦ 27 ДНЕЙ ДО ВСТРЕЧИ ✦</span></div></div>
+    <div class="ticker" aria-label="Скоро Новый год и наша встреча"><div class="ticker-track"><span>СКОРО УВИДИМСЯ ✦ НОВЫЙ ГОД — НОВЫЕ ИСТОРИИ ✦ 27 ДНЕЙ ✦ ТУЛА ⇄ ДАНАНГ ✦</span><span>СКОРО УВИДИМСЯ ✦ НОВЫЙ ГОД — НОВЫЕ ИСТОРИИ ✦ 27 ДНЕЙ ✦ ТУЛА ⇄ ДАНАНГ ✦</span></div></div>
 
     <section class="screen hero active" id="welcome">
       <div class="eyebrow">для самого любимого</div>
       <div class="hero-star">✦</div>
-      <h1>Ванечка,<br><em>это тебе.</em></h1>
+      <h1>Ванечка</h1>
       <p class="lead">Я думала, чтобы такое сделать тебе, но вспомнила, что умею вроде кодить :D ❤️</p>
       <button class="primary" id="start">ЛИСТАЙ <span>→</span></button>
       <div class="hero-note">BTW, кстати, тут есть музыка!</div>
@@ -48,9 +49,9 @@
       <div class="eyebrow">несколько важных напоминаний</div>
       <h2>Что я хочу,<br><em>чтобы ты знал.</em></h2>
       <div class="message-list">
-        <article class="message"><span>01</span><p>Ты умеешь делать мой день лучше, даже находясь на другом конце света.</p><b>✦</b></article>
-        <article class="message"><span>02</span><p>С тобой можно и смеяться до слёз, и говорить обо всём на свете.</p><b>♡</b></article>
-        <article class="message"><span>03</span><p>Я очень жду тот момент, когда вместо сообщений смогу просто обнять тебя.</p><b>✧</b></article>
+        <article class="message"><p>Ты умеешь делать мой день лучше, даже находясь на другом конце света.</p></article>
+        <article class="message"><p>С тобой можно и смеяться до слёз, и говорить обо всём на свете.</p></article>
+        <article class="message"><p>Я очень жду тот момент, когда вместо сообщений смогу просто обнять тебя.</p></article>
       </div>
       <button class="primary next" data-next="quiz">А теперь проверка <span>→</span></button>
     </section>
@@ -71,11 +72,11 @@
       <div class="eyebrow">три короткие записки</div>
       <h2>Три маленькие<br><em>записки.</em></h2>
       <div class="gift-grid postcards">
-        <button class="gift" data-gift="0"><span>♡</span><b>Открытка 01</b></button>
-        <button class="gift" data-gift="1"><span>✉</span><b>Открытка 02</b></button>
-        <button class="gift" data-gift="2"><span>✦</span><b>Открытка 03</b></button>
+        <button class="gift" data-gift="0"><span>💌</span></button>
+        <button class="gift" data-gift="1"><span>💌</span></button>
+        <button class="gift" data-gift="2"><span>💌</span></button>
       </div>
-      <div class="gift-message" id="giftMessage" aria-live="polite">Выбирай любую — там кое-что для тебя.</div>
+      <div class="gift-message" id="giftMessage" aria-live="polite"></div>
       <button class="primary next" data-next="secret">И ещё кое-что <span>→</span></button>
     </section>
 
@@ -93,10 +94,10 @@
       <div class="final-heart">♥</div>
       <h2>С Новым годом,<br><em>мой Ванечка!</em></h2>
       <div class="letter">
-        <p>Пусть новый год принесёт тебе побольше счастливых моментов, сил на всё задуманное, поводов улыбаться и как можно меньше поводов нервничать.</p>
-        <p>И знаешь, в этом году у нас наконец-то будет кое-что совершенно новое — мы встретимся. Осталось всего 27 дней, и я до сих пор не до конца верю, что совсем скоро вместо экрана смогу увидеть тебя рядом. Кажется, это будет самое долгожданное начало года.</p>
-        <p>Очень хочу, чтобы у нас всё получилось, чтобы впереди было много общих историй, прогулок, разговоров и обычных дней вместе. Пусть этот год станет для нас началом чего-то большого и хорошего.</p>
-        <p>Спасибо, что ты есть. Очень тебя люблю. До скорой встречи — уже не только в сообщениях. ❤️</p>
+        <p>С Новым годом, Ванечка! 🥂 Пусть в этом году у тебя всё складывается как надо: планы сбываются, сил хватает, настроение не подводит, а поводов радоваться будет заметно больше, чем поводов говорить «ну всё, приехали».</p>
+        <p>А у нас с тобой впереди кое-что особенно классное. Осталось всего 27 дней — и мы наконец-то увидимся. Причём уже в новом году! Кажется, пора готовиться к тому, что переписка обзаведётся продолжением в реальной жизни: прогулками, разговорами без экрана и проверкой, кто кого первым затискает.</p>
+        <p>Очень хочу, чтобы этот год стал для нас началом новых общих историй. Пусть всё пройдёт хорошо, пусть будет побольше лёгкости, смеха и хороших неожиданностей. А если что-то пойдёт не по плану — будем разбираться вместе. В конце концов, мы уже справились с расстоянием и разницей во времени.</p>
+        <p>Спасибо, что ты есть. Я очень тебя люблю и уже считаю дни до встречи. С Новым годом нас — кажется, у этого года большие планы. ❤️</p>
         <p class="signature">Твоя Ульяна ❤️</p>
       </div>
       <button class="wish" id="wish">Загадать желание ✨</button>

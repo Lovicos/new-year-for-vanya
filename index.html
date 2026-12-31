@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <audio id="song" src="jolka-khochu.mp3" preload="auto" loop></audio>
+  <audio id="song" src="vanya-background.mp3" preload="auto" loop></audio>
   <div class="snow" aria-hidden="true"></div>
   <button class="music" id="musicToggle" aria-label="Включить музыку"><span class="music-icon">♫</span><span id="musicLabel">Включить песню</span></button>
 
@@ -21,7 +21,7 @@
     <section class="screen hero active" id="welcome">
       <div class="eyebrow">✦ маленький новогодний сюрприз ✦</div>
       <div class="hero-star">✦</div>
-      <h1>Ванечка</h1>
+      <h1 class="brand-mark">BTV</h1>
       <p class="lead">Вообще-то я собиралась просто поздравить тебя… но, кажется, немного увлеклась. Так что устраивайся поудобнее, Ванечка. Тут всё для тебя. 🎄</p>
       <button class="primary" id="start">ЛИСТАЙ <span>→</span></button>
       <div class="hero-note">psst… тут есть музыка. включай ♫</div>
@@ -43,7 +43,7 @@
       <div class="flight-route" aria-label="Самолётик летит из Тулы в Дананг и обратно">
         <div class="route-label"><span>ТУЛА</span><span>ДАНАНГ</span></div>
         <div class="route-line"><span class="route-plane" aria-hidden="true">✈️</span></div>
-        <div class="route-note">ещё немного — и маршрут станет настоящим 💙</div>
+        
       </div>
       <p class="center-copy">Пусть между нами расстояние, но в моих мыслях ты всегда рядом. ❤️</p>
       <button class="primary next" data-next="memories">Продолжить <span>→</span></button>
@@ -54,7 +54,7 @@
       <h2>Что я хочу,<br><em>чтобы ты знал.</em></h2>
       <div class="message-list">
         <article class="message"><p>Ты умеешь делать мой день лучше, даже находясь на другом конце света. ☀️❤️</p></article>
-        <article class="message"><p>С тобой можно смеяться до слёз, обсуждать всякую ерунду и говорить обо всём на свете. 😂🫶</p></article>
+        <article class="message"><p>С тобой можно говорить обо всём на свете, смеяться над нашей ерундой и просто быть собой. ❤️</p></article>
         <article class="message"><p>Я очень жду момент, когда вместо сообщений смогу просто обнять тебя. 🥹🤍</p></article>
       </div>
       <button class="primary next" data-next="quiz">А теперь проверка <span>→</span></button>
@@ -76,9 +76,9 @@
       <div class="eyebrow">три короткие записки</div>
       <h2>Три маленькие<br><em>записки.</em></h2>
       <div class="gift-grid postcards">
-        <button class="gift" data-gift="0"><span>💌</span></button>
-        <button class="gift" data-gift="1"><span>💌</span></button>
-        <button class="gift" data-gift="2"><span>💌</span></button>
+        <button class="gift" data-gift="0" aria-label="Открыть первую записку"><span class="gift-icon">💌</span><span class="gift-caption">№ 01</span></button>
+        <button class="gift" data-gift="1" aria-label="Открыть вторую записку"><span class="gift-icon">💌</span><span class="gift-caption">№ 02</span></button>
+        <button class="gift" data-gift="2" aria-label="Открыть третью записку"><span class="gift-icon">💌</span><span class="gift-caption">№ 03</span></button>
       </div>
       <div class="gift-message" id="giftMessage" aria-live="polite"></div>
       <button class="primary next" data-next="secret">И ещё кое-что <span>→</span></button>
@@ -99,15 +99,15 @@
       <h2>С Новым годом,<br><em>любимый!</em></h2>
       <div class="letter">
         <p>Ну всё, осталось 27 дней — и мы наконец-то увидимся!! 🥹 Можно будет уже не ловить друг друга в телефоне, а нормально обниматься, гулять и смеяться над нашей ерундой. У 2027-го, кажется, уже есть план на самое классное воспоминание. И да, я очень-очень жду. ❤️</p>
-        <p>С Новым годом, любимый! Желаю тебе побольше поводов радоваться, поменьше всякой нервотрёпки и чтобы всё задуманное получалось. А ещё — скорее оказаться рядом со мной. Это, между прочим, важный пункт программы. 😌🎄</p>
+        <p>С Новым годом, любимый! Желаю тебе побольше поводов радоваться, поменьше всякой нервотрёпки и чтобы всё задуманное получалось. А ещё — скорее оказаться рядом со мной. Это, между прочим, очень важно. ❤️🎄</p>
         <p class="signature">Твоя Ульяна ❤️</p>
       </div>
-      <button class="wish" id="wish">Загадай желание — ну же ✨</button>
+      <button class="wish" id="wish">Загадай желание ✨</button>
       <p class="wish-result" id="wishResult"></p>
       <button class="restart" id="restart">Посмотреть ещё раз ↺</button>
     </section>
 
-    <footer>сделано с любовью, лёгким новогодним безумием и ожиданием встречи ✨</footer>
+    <footer>С Новым годом, люблю тебя ❤️</footer>
   </main>
   <script src="script.js"></script>
 </body>

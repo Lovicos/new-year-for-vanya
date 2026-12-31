@@ -28,3 +28,61 @@ h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing
 @media(min-width:650px){.site-shell{padding-left:32px;padding-right:32px}.ticker{margin-left:-32px;margin-right:-32px}.screen{min-height:68vh}.hero{min-height:74vh}.city-grid{gap:18px}.city-card{aspect-ratio:5/4}.city-caption{left:22px;bottom:22px}.city-caption strong{font-size:34px}.message-list{grid-template-columns:1fr 1fr 1fr}.message{min-height:145px;align-content:start}.screen:not(.hero){padding-top:30px}}
 @media(max-width:430px){.site-shell{padding-left:15px;padding-right:15px;padding-top:calc(62px + env(safe-area-inset-top))}.music{right:10px;padding:9px 11px}.music #musicLabel{font-size:11px}.topline{font-size:10px;gap:9px}.ticker{margin-left:-15px;margin-right:-15px;margin-bottom:19px}.city-grid{gap:8px}.city-card{aspect-ratio:3/4;border-radius:15px}.city-caption{left:10px;bottom:11px}.city-caption strong{font-size:23px}.city-caption small{font-size:10px}.city-caption span{font-size:9px}.gift{min-height:105px;padding:13px 3px}.gift span{font-size:34px}.letter{padding:18px 17px}.letter p{font-size:13px;line-height:1.8}.message{padding:16px}.screen:not(.hero){min-height:62svh}}
 @media(max-width:350px){.music #musicLabel{display:none}.city-caption strong{font-size:21px}.eyebrow{font-size:12px}}
+
+
+/* iPhone-inspired typography: clean system sans, no decorative italics */
+:root { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+html, body, button, input { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+h1, h2, h1 em, h2 em, .eyebrow, .hero-note, .route-label, .city-caption span,
+.city-caption strong, .gift-message, .hug-message, .letter p, .letter .signature,
+.wish-result, footer, .music { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important; }
+h1 em, h2 em, .eyebrow, .hero-note, .route-label, .city-caption span,
+.city-caption strong, .gift-message, .hug-message, .letter .signature,
+.wish-result, footer { font-style: normal !important; }
+h1, h2 { font-weight: 750; letter-spacing: -.055em; }
+h1 em, h2 em { font-weight: 750; }
+.brand-mark { font-size: clamp(72px, 19vw, 118px); font-weight: 850; letter-spacing: -.085em; line-height: .95; color: #fff5e5; text-shadow: 0 5px 28px #0007, 0 0 30px #e6c47b33; }
+.eyebrow { font-size: 13px; font-weight: 650; letter-spacing: .07em; text-transform: none; }
+.lead, .center-copy, .message p, .quiz-card h3, .answer, .letter p { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important; }
+.letter p { font-size: 15px; line-height: 1.8; }
+.letter .signature { font-weight: 700; }
+footer { font-size: 13px; font-weight: 650; letter-spacing: .01em; }
+.route-note { display:none !important; }
+
+/* Little envelopes: lift, unfold, then reveal the note */
+.gift-grid { perspective: 900px; }
+.gift {
+  position: relative; overflow: hidden; min-height: 128px;
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background .3s;
+  background: linear-gradient(145deg, #fffaf0, #f3e4cb);
+}
+.gift::before {
+  content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 52%;
+  background: linear-gradient(145deg, #ead7b7, #fff1d8);
+  clip-path: polygon(0 0,100% 0,50% 100%);
+  transform-origin: top center; transition: transform .58s cubic-bezier(.2,.75,.2,1);
+  opacity: .9;
+}
+.gift::after {
+  content: "✦"; position: absolute; right: 10px; top: 8px; color: #a64b55;
+  font-size: 13px; opacity: .7;
+}
+.gift .gift-icon { position: relative; z-index: 2; font-size: 39px; transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.gift .gift-caption { position: relative; z-index: 2; font: 700 10px -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .16em; color: #9a5960; }
+.gift:hover { transform: translateY(-5px) rotateX(3deg); box-shadow: 0 18px 34px #0003; }
+.gift.opened { transform: translateY(-7px) rotateX(2deg) scale(1.025); background: #fff5df; border-color: #d7ad62; box-shadow: 0 18px 38px #0004, 0 0 0 3px #e5c27b22; }
+.gift.opened::before { transform: rotateX(165deg); }
+.gift.opened .gift-icon { transform: translateY(-4px) scale(1.14) rotate(-8deg); }
+.gift-message { min-height: 76px; max-width: 520px; padding: 8px 14px; font-size: 16px; font-weight: 600; line-height: 1.7; }
+.gift-message.pop-in { animation: noteUnfold .85s cubic-bezier(.16,1,.3,1) both; }
+@keyframes noteUnfold {
+  0% { opacity: 0; transform: perspective(600px) rotateX(-35deg) translateY(18px) scale(.96); filter: blur(5px); }
+  55% { opacity: 1; transform: perspective(600px) rotateX(8deg) translateY(-3px) scale(1.015); filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+@media (max-width:430px) {
+  .brand-mark { font-size: clamp(76px, 23vw, 108px); }
+  .gift { min-height: 112px; border-radius: 16px; }
+  .gift-message { font-size: 14px; padding-inline: 8px; }
+}

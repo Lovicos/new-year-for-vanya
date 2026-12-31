@@ -62,11 +62,7 @@ let qi=0,selected=-1;
 const qEl=document.getElementById('question'),answersEl=document.getElementById('answers'),countEl=document.getElementById('quizCount'),feedbackEl=document.getElementById('feedback'),nextEl=document.getElementById('quizNext');
 function renderQuestion(){const q=questions[qi];selected=-1;countEl.textContent=`Вопрос ${qi+1} из ${questions.length}`;qEl.textContent=q.q;feedbackEl.textContent='';nextEl.disabled=true;nextEl.textContent=qi===questions.length-1?'Завершить тест →':'Дальше →';answersEl.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=a;b.addEventListener('click',()=>{selected=i;[...answersEl.children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');feedbackEl.textContent=q.feedback[i];feedbackEl.classList.remove('pop-in');void feedbackEl.offsetWidth;feedbackEl.classList.add('pop-in');nextEl.disabled=i!==q.c;});answersEl.append(b);});}
 nextEl.addEventListener('click',()=>{if(qi<questions.length-1){qi++;renderQuestion();}else{qi=0;show('gifts');}});renderQuestion();
-const giftTexts=[
-  'Официально напоминаю: ты мне очень нравишься. Даже когда вредничаешь. И да, это не обсуждается. ❤️',
-  'У тебя пожизненный абонемент на мои обнимашки, глупости и внезапные «ну ты где там?». Возврату не подлежит. 🫶',
-  'Совсем скоро вместо этих записок будут настоящие обнимашки. Вот это уже мой любимый план. ✨'
-];
+const giftTexts=['Записка №1: официально напоминаю — ты мне нравишься. Даже когда вредничаешь.','Безлимитный абонемент на мои глупые шутки. Отмена подписки не предусмотрена.','Записка №3: скоро увидимся. И это уже не просто планы в переписке.'];
 document.querySelectorAll('[data-gift]').forEach(b=>b.addEventListener('click',()=>{
   const gm=document.getElementById('giftMessage');
   document.querySelectorAll('.gift').forEach(x=>x.classList.remove('opened'));

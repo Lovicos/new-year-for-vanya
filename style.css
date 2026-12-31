@@ -127,3 +127,28 @@ footer { font-size: 13px; font-weight: 650; letter-spacing: .01em; }
   .topline { font-size: 10px; letter-spacing: .025em; }
   .ticker-track span { font-size: 12px; }
 }
+
+
+/* Restore the bold, clean iPhone-style typography throughout the page */
+html, body, button, input, textarea, select {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important;
+}
+h1, h2, h3, h1 em, h2 em, .eyebrow, .lead, .hero-note,
+.topline, .ticker, .ticker-track, .route-label, .route-note,
+.city-caption span, .city-caption strong, .city-caption small,
+.center-copy, .message p, .quiz-card h3, .quiz-count, .answers,
+.gift, .gift-message, .hug-button, .hug-message, .letter p,
+.letter .signature, .wish, .wish-result, .restart, footer, .music {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important;
+  font-style: normal !important;
+}
+h1, h2, h3, .city-caption strong {
+  font-weight: 780 !important;
+  letter-spacing: -.045em;
+}
+h1 { font-size: clamp(58px, 15vw, 88px) !important; }
+h2 { font-size: clamp(37px, 9vw, 59px) !important; }
+h1 em, h2 em { color: #e7c889; font-weight: 780 !important; }
+.eyebrow { font-weight: 700 !important; letter-spacing: .025em !important; }
+.lead, .center-copy, .letter p { font-weight: 520 !important; }
+.hero-note, .topline, .route-label, .ticker-track span, footer { font-weight: 700 !important; }

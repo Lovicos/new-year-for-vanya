@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{--bg:#d9edf8;--panel:#f8fcff;--ink:#29445a;--blue:#6d9fbd;--blue2:#a9d0e6;--gold:#d4a84e;--cream:#fffdf8;--muted:#607b8d;--line:rgba(66,111,140,.19);--shadow:0 18px 48px rgba(62,108,137,.13)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:linear-gradient(180deg,#c8e4f4 0%,#e8f4fa 46%,#d7eaf5 100%);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}
 body:before{content:'✦   ❄      ✧       ❄       ✦       ❄';position:fixed;inset:0;pointer-events:none;color:#fff;opacity:.72;font-size:23px;letter-spacing:30px;line-height:115px;word-break:break-all;animation:drift 22s linear infinite;z-index:0}
@@ -72,4 +72,47 @@ h1,h2{font-family:'Playfair Display',serif;font-weight:500;letter-spacing:-.045e
  .screen.active.re-enter,.screen.is-leaving,.screen.active.re-enter>*,.pop-in{animation:none!important}
  .screen.is-leaving{display:none!important}
  .message,.city-card,.gift,.quiz-card,.letter,.answer{transition:none!important}
+}
+
+/* Слова появляются по очереди, мягко и без лишнего движения по экрану */
+.word-rise{display:inline-block;opacity:0;transform:translateY(.42em);filter:blur(3px);animation:wordReveal .58s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--word-i,0)*42ms + 90ms)}
+@keyframes wordReveal{to{opacity:1;transform:translateY(0);filter:blur(0)}}
+.ticker{position:relative;overflow:hidden;pointer-events:none}
+.ticker-track{width:max-content;white-space:nowrap;animation:marquee 21s linear infinite}
+@media(prefers-reduced-motion:reduce){.word-rise{opacity:1;transform:none;filter:none;animation:none}.ticker-track{animation:none}}
+
+
+/* Естественная типографика: привычные системные шрифты без веб-шрифтов */
+:root{
+  --site-font: Arial, Helvetica, sans-serif;
+}
+html,body,button,input,textarea,select{
+  font-family:Arial, Helvetica, sans-serif!important;
+}
+h1,h2,h3,h4,
+.hero h1,.screen h2,.eyebrow,.topline,.ticker,
+button,.answer,.gift,.city-caption,
+.message,.letter,.signature,.hero-note,
+.quiz-count,.feedback,.gift-message,.wish-result{
+  font-family:Arial, Helvetica, sans-serif!important;
+}
+h1,h2,.hero h1,.screen h2{
+  font-weight:700!important;
+  letter-spacing:-.045em;
+}
+em{font-style:normal!important;font-weight:600}
+.topline{
+  font-size:13px!important;
+  font-weight:600!important;
+  letter-spacing:.025em!important;
+}
+.eyebrow{
+  font-size:12px!important;
+  font-weight:600!important;
+  letter-spacing:.06em!important;
+}
+.hero .lead,.message p,.letter p{
+  font-family:Arial, Helvetica, sans-serif!important;
+  font-weight:400!important;
+  line-height:1.65!important;
 }

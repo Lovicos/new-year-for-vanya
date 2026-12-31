@@ -23,6 +23,27 @@ function show(id){
     window.setTimeout(()=>{changingScreen=false;},760);
   },current?360:0);
 }
+function animateWords(scope){
+  const targets=scope.querySelectorAll('h1,h2,.lead,.message p,.letter p,.section-kicker');
+  targets.forEach(el=>{
+    if(el.dataset.wordsAnimated==='1')return;
+    el.dataset.wordsAnimated='1';
+    const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    const nodes=[];while(walker.nextNode())if(walker.currentNode.nodeValue.trim())nodes.push(walker.currentNode);
+    let index=0;
+    nodes.forEach(node=>{
+      const frag=document.createDocumentFragment();
+      const parts=node.nodeValue.split(/(\\s+)/);
+      parts.forEach(part=>{
+        if(/^\\s+$/.test(part)){frag.append(document.createTextNode(part));return;}
+        const span=document.createElement('span');
+        span.className='word-rise';span.style.setProperty('--word-i',index++);
+        span.textContent=part;frag.append(span);
+      });
+      node.parentNode.replaceChild(frag,node);
+    });
+  });
+}
 async function playSong(){try{await song.play();musicLabel.textContent='Выключить песню';musicToggle.setAttribute('aria-label','Выключить музыку');}catch(e){musicLabel.textContent='Включить песню';}}
 function pauseSong(){song.pause();musicLabel.textContent='Включить песню';musicToggle.setAttribute('aria-label','Включить музыку');}
 musicToggle.addEventListener('click',()=>song.paused?playSong():pauseSong());

@@ -3,6 +3,7 @@ const song=document.getElementById('song');
 const musicToggle=document.getElementById('musicToggle');
 const musicLabel=document.getElementById('musicLabel');
 let changingScreen=false;
+window.addEventListener('DOMContentLoaded',()=>animateWords(document.querySelector('.screen.active')));
 function show(id){
   if(changingScreen)return;
   const current=screens.find(s=>s.classList.contains('active'));
@@ -20,6 +21,7 @@ function show(id){
     next.classList.remove('re-enter');
     void next.offsetWidth;
     next.classList.add('re-enter');
+    animateWords(next);
     window.setTimeout(()=>{changingScreen=false;},760);
   },current?360:0);
 }
@@ -33,9 +35,9 @@ function animateWords(scope){
     let index=0;
     nodes.forEach(node=>{
       const frag=document.createDocumentFragment();
-      const parts=node.nodeValue.split(/(\\s+)/);
+      const parts=node.nodeValue.split(/(\s+)/);
       parts.forEach(part=>{
-        if(/^\\s+$/.test(part)){frag.append(document.createTextNode(part));return;}
+        if(/^\s+$/.test(part)){frag.append(document.createTextNode(part));return;}
         const span=document.createElement('span');
         span.className='word-rise';span.style.setProperty('--word-i',index++);
         span.textContent=part;frag.append(span);
@@ -63,5 +65,5 @@ nextEl.addEventListener('click',()=>{if(qi<questions.length-1){qi++;renderQuesti
 const giftTexts=['Записка №1: официально напоминаю — ты мне нравишься. Даже когда вредничаешь.','Безлимитный абонемент на мои глупые шутки. Отмена подписки не предусмотрена.','Записка №3: скоро увидимся. И это уже не просто планы в переписке.'];
 document.querySelectorAll('[data-gift]').forEach(b=>b.addEventListener('click',()=>{const gm=document.getElementById('giftMessage');gm.textContent=giftTexts[Number(b.dataset.gift)];gm.classList.remove('pop-in');void gm.offsetWidth;gm.classList.add('pop-in');document.querySelectorAll('.gift').forEach(x=>x.classList.remove('opened'));b.classList.add('opened');}));
 document.getElementById('hug').addEventListener('click',()=>{const hm=document.getElementById('hugMessage');hm.textContent='Если скучаешь — потерпи ещё чуть-чуть. Скоро расстояние закончится. ❤️';hm.classList.remove('pop-in');void hm.offsetWidth;hm.classList.add('pop-in');});
-document.getElementById('wish').addEventListener('click',()=>{const wr=document.getElementById('wishResult');wr.textContent='Пусть оно обязательно сбудется. А я загадаю, чтобы мы скорее встретились. ✨';wr.classList.remove('pop-in');void wr.offsetWidth;wr.classList.add('pop-in');});
+document.getElementById('wish').addEventListener('click',()=>{const wr=document.getElementById('wishResult');wr.textContent='Пусть оно обязательно сбудется. А я загадаю то, что ты и так, скорее всего, знаешь. 🤭❤️';wr.classList.remove('pop-in');void wr.offsetWidth;wr.classList.add('pop-in');});
 document.getElementById('restart').addEventListener('click',()=>{qi=0;renderQuestion();show('welcome');});

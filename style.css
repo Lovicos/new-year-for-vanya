@@ -116,3 +116,42 @@ em{font-style:normal!important;font-weight:600}
   font-weight:400!important;
   line-height:1.65!important;
 }
+
+
+/* Акцентные подписи — более изящный книжный шрифт */
+.hero .eyebrow, #cities > .eyebrow, #letter > .eyebrow{
+  font-family:Georgia, 'Times New Roman', serif!important;
+  font-style:italic!important;
+  font-size:14px!important;
+  font-weight:500!important;
+  letter-spacing:.035em!important;
+  text-transform:none!important;
+}
+.ticker{font-size:11px!important;letter-spacing:.13em!important}
+.ticker-track{animation-duration:12s!important}
+
+
+/* Маршрут Тула — Дананг: самолётик летит туда и возвращается */
+.flight-route{width:min(100%,520px);margin:2px auto 10px;padding:3px 8px 8px}
+.route-label{display:flex;justify-content:space-between;color:#7195aa;font:italic 600 12px Georgia,serif;letter-spacing:.08em}
+.route-line{height:34px;position:relative;margin:3px 4px 0;border-top:2px dashed #9bbdce;top:15px}
+.route-plane{position:absolute;left:0;top:-21px;font-size:23px;filter:drop-shadow(0 3px 5px #6b91a533);animation:planeTrip 5.8s ease-in-out infinite}
+@keyframes planeTrip{
+  0%{left:0;transform:translateY(0) rotate(0deg)}
+  43%{left:calc(100% - 25px);transform:translateY(-13px) rotate(7deg)}
+  50%{left:calc(100% - 25px);transform:translateY(-13px) rotate(180deg)}
+  93%{left:0;transform:translateY(0) rotate(180deg)}
+  100%{left:0;transform:translateY(0) rotate(360deg)}
+}
+.route-note{text-align:center;color:#8aa7b8;font:italic 12px Georgia,serif;margin-top:8px}
+.center-copy{margin-top:5px}
+
+/* Единая изящная типографика для декоративных подписей */
+.topline,.eyebrow,.hero-note,.city-caption span,.city-caption strong,
+.city-caption small,.route-label,.route-note,.ticker,.letter .signature,
+.restart,footer{font-family:Georgia,'Times New Roman',serif!important}
+.topline,.eyebrow,.hero-note,.city-caption span,.city-caption small,
+.route-label,.route-note,.ticker,footer{letter-spacing:.035em}
+.city-caption strong{font-style:italic;font-weight:600}
+.letter p{font-family:Georgia,'Times New Roman',serif!important}
+@media(prefers-reduced-motion:reduce){.route-plane{animation:none;left:50%;transform:translateX(-50%)}}

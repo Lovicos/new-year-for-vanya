@@ -41,7 +41,7 @@ h1 em, h2 em, .eyebrow, .hero-note, .route-label, .city-caption span,
 .wish-result, footer { font-style: normal !important; }
 h1, h2 { font-weight: 750; letter-spacing: -.055em; }
 h1 em, h2 em { font-weight: 750; }
-.brand-mark { font-size: clamp(72px, 19vw, 118px); font-weight: 850; letter-spacing: -.085em; line-height: .95; color: #fff5e5; text-shadow: 0 5px 28px #0007, 0 0 30px #e6c47b33; }
+
 .eyebrow { font-size: 13px; font-weight: 650; letter-spacing: .07em; text-transform: none; }
 .lead, .center-copy, .message p, .quiz-card h3, .answer, .letter p { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif !important; }
 .letter p { font-size: 15px; line-height: 1.8; }
@@ -85,4 +85,45 @@ footer { font-size: 13px; font-weight: 650; letter-spacing: .01em; }
   .brand-mark { font-size: clamp(76px, 23vw, 108px); }
   .gift { min-height: 112px; border-radius: 16px; }
   .gift-message { font-size: 14px; padding-inline: 8px; }
+}
+
+
+/* Final typography pass for the hero, date/route and New Year ticker */
+.topline {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .045em;
+}
+.topline span { font-style: normal !important; }
+.ticker, .ticker-track, .ticker-track span {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Helvetica Neue", Arial, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 800;
+  letter-spacing: .075em;
+}
+.ticker-track span { text-shadow: 0 1px 8px #f4d28c55; }
+.hero h1 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif !important;
+  font-size: clamp(58px, 15vw, 88px);
+  font-weight: 780;
+  letter-spacing: -.065em;
+  font-style: normal !important;
+}
+.hero .lead {
+  max-width: 430px;
+  margin-inline: auto;
+  font-size: clamp(16px, 4vw, 18px);
+  line-height: 1.65;
+  font-weight: 520;
+}
+.hero-note {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "Helvetica Neue", Arial, sans-serif !important;
+  font-style: normal !important;
+  font-weight: 700;
+  letter-spacing: .015em;
+}
+@media (max-width:430px) {
+  .topline { font-size: 10px; letter-spacing: .025em; }
+  .ticker-track span { font-size: 12px; }
 }
